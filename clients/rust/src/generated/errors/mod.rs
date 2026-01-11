@@ -5,6 +5,6 @@
 //! [https://github.com/metaplex-foundation/kinobi]
 //!
 
-pub(crate) mod mpl_engraver;
+pub(crate) mod tpl_engraver;
 
-pub use self::mpl_engraver::MplEngraverError;
+pub use self::tpl_engraver::MplEngraverError;

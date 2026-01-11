@@ -5,7 +5,7 @@
 //! [https://github.com/metaplex-foundation/kinobi]
 //!
 
-use solana_program::{pubkey, pubkey::Pubkey};
+use trezoa_program::{pubkey, pubkey::Pubkey};
 
-/// `mpl_engraver` program ID.
-pub const MPL_ENGRAVER_ID: Pubkey = pubkey!("ENGRVY4DL6uKDnNS91hCkJMwzTfcofYpkZH8zsgJfzA3");
+/// `tpl_engraver` program ID.
+pub const TPL_ENGRAVER_ID: Pubkey = pubkey!("ENGRVY4DL6uKDnNS91hCkJMwzTfcofYpkZH8zsgJfzA3");

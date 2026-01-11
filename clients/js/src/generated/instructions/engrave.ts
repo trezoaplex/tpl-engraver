@@ -13,7 +13,7 @@ import {
   Signer,
   TransactionBuilder,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   bytes,
@@ -21,7 +21,7 @@ import {
   struct,
   u32,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import {
   ResolvedAccount,
   ResolvedAccountsWithIndices,
@@ -86,7 +86,7 @@ export function engrave(
 ): TransactionBuilder {
   // Program ID.
   const programId = context.programs.getPublicKey(
-    'mplEngraver',
+    'tplEngraver',
     'ENGRVY4DL6uKDnNS91hCkJMwzTfcofYpkZH8zsgJfzA3'
   );
 

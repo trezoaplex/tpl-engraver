@@ -12,47 +12,47 @@ use borsh::BorshSerialize;
 /// Accounts.
 pub struct Engrave {
     /// NFT update authority
-    pub authority: solana_program::pubkey::Pubkey,
+    pub authority: trezoa_program::pubkey::Pubkey,
     /// NFT mint account
-    pub mint: solana_program::pubkey::Pubkey,
+    pub mint: trezoa_program::pubkey::Pubkey,
     /// NFT metadata account
-    pub metadata: solana_program::pubkey::Pubkey,
+    pub metadata: trezoa_program::pubkey::Pubkey,
     /// NFT edition account
-    pub edition: solana_program::pubkey::Pubkey,
+    pub edition: trezoa_program::pubkey::Pubkey,
     /// System program
-    pub system_program: solana_program::pubkey::Pubkey,
+    pub system_program: trezoa_program::pubkey::Pubkey,
 }
 
-impl Engrave {
+itpl Engrave {
     pub fn instruction(
         &self,
         args: EngraveInstructionArgs,
-    ) -> solana_program::instruction::Instruction {
+    ) -> trezoa_program::instruction::Instruction {
         self.instruction_with_remaining_accounts(args, &[])
     }
     #[allow(clippy::vec_init_then_push)]
     pub fn instruction_with_remaining_accounts(
         &self,
         args: EngraveInstructionArgs,
-        remaining_accounts: &[solana_program::instruction::AccountMeta],
-    ) -> solana_program::instruction::Instruction {
+        remaining_accounts: &[trezoa_program::instruction::AccountMeta],
+    ) -> trezoa_program::instruction::Instruction {
         let mut accounts = Vec::with_capacity(5 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.authority,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.mint, false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.metadata,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.edition,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.system_program,
             false,
         ));
@@ -61,8 +61,8 @@ impl Engrave {
         let mut args = args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        solana_program::instruction::Instruction {
-            program_id: crate::MPL_ENGRAVER_ID,
+        trezoa_program::instruction::Instruction {
+            program_id: crate::TPL_ENGRAVER_ID,
             accounts,
             data,
         }
@@ -74,7 +74,7 @@ struct EngraveInstructionData {
     discriminator: u8,
 }
 
-impl EngraveInstructionData {
+itpl EngraveInstructionData {
     fn new() -> Self {
         Self { discriminator: 0 }
     }
@@ -90,48 +90,48 @@ pub struct EngraveInstructionArgs {
 /// Instruction builder.
 #[derive(Default)]
 pub struct EngraveBuilder {
-    authority: Option<solana_program::pubkey::Pubkey>,
-    mint: Option<solana_program::pubkey::Pubkey>,
-    metadata: Option<solana_program::pubkey::Pubkey>,
-    edition: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
+    authority: Option<trezoa_program::pubkey::Pubkey>,
+    mint: Option<trezoa_program::pubkey::Pubkey>,
+    metadata: Option<trezoa_program::pubkey::Pubkey>,
+    edition: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
     target: Option<EngraveTarget>,
     data: Option<Vec<u8>>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 
-impl EngraveBuilder {
+itpl EngraveBuilder {
     pub fn new() -> Self {
         Self::default()
     }
     /// NFT update authority
     #[inline(always)]
-    pub fn authority(&mut self, authority: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn authority(&mut self, authority: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.authority = Some(authority);
         self
     }
     /// NFT mint account
     #[inline(always)]
-    pub fn mint(&mut self, mint: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn mint(&mut self, mint: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.mint = Some(mint);
         self
     }
     /// NFT metadata account
     #[inline(always)]
-    pub fn metadata(&mut self, metadata: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn metadata(&mut self, metadata: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.metadata = Some(metadata);
         self
     }
     /// NFT edition account
     #[inline(always)]
-    pub fn edition(&mut self, edition: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn edition(&mut self, edition: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.edition = Some(edition);
         self
     }
     /// `[optional account, default to '11111111111111111111111111111111']`
     /// System program
     #[inline(always)]
-    pub fn system_program(&mut self, system_program: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn system_program(&mut self, system_program: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.system_program = Some(system_program);
         self
     }
@@ -149,7 +149,7 @@ impl EngraveBuilder {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: solana_program::instruction::AccountMeta,
+        account: trezoa_program::instruction::AccountMeta,
     ) -> &mut Self {
         self.__remaining_accounts.push(account);
         self
@@ -158,13 +158,13 @@ impl EngraveBuilder {
     #[inline(always)]
     pub fn add_remaining_accounts(
         &mut self,
-        accounts: &[solana_program::instruction::AccountMeta],
+        accounts: &[trezoa_program::instruction::AccountMeta],
     ) -> &mut Self {
         self.__remaining_accounts.extend_from_slice(accounts);
         self
     }
     #[allow(clippy::clone_on_copy)]
-    pub fn instruction(&self) -> solana_program::instruction::Instruction {
+    pub fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let accounts = Engrave {
             authority: self.authority.expect("authority is not set"),
             mint: self.mint.expect("mint is not set"),
@@ -172,7 +172,7 @@ impl EngraveBuilder {
             edition: self.edition.expect("edition is not set"),
             system_program: self
                 .system_program
-                .unwrap_or(solana_program::pubkey!("11111111111111111111111111111111")),
+                .unwrap_or(trezoa_program::pubkey!("11111111111111111111111111111111")),
         };
         let args = EngraveInstructionArgs {
             target: self.target.clone().expect("target is not set"),
@@ -186,38 +186,38 @@ impl EngraveBuilder {
 /// `engrave` CPI accounts.
 pub struct EngraveCpiAccounts<'a, 'b> {
     /// NFT update authority
-    pub authority: &'b solana_program::account_info::AccountInfo<'a>,
+    pub authority: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// NFT mint account
-    pub mint: &'b solana_program::account_info::AccountInfo<'a>,
+    pub mint: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// NFT metadata account
-    pub metadata: &'b solana_program::account_info::AccountInfo<'a>,
+    pub metadata: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// NFT edition account
-    pub edition: &'b solana_program::account_info::AccountInfo<'a>,
+    pub edition: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// System program
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 }
 
 /// `engrave` CPI instruction.
 pub struct EngraveCpi<'a, 'b> {
     /// The program to invoke.
-    pub __program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub __program: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// NFT update authority
-    pub authority: &'b solana_program::account_info::AccountInfo<'a>,
+    pub authority: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// NFT mint account
-    pub mint: &'b solana_program::account_info::AccountInfo<'a>,
+    pub mint: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// NFT metadata account
-    pub metadata: &'b solana_program::account_info::AccountInfo<'a>,
+    pub metadata: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// NFT edition account
-    pub edition: &'b solana_program::account_info::AccountInfo<'a>,
+    pub edition: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// System program
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The arguments for the instruction.
     pub __args: EngraveInstructionArgs,
 }
 
-impl<'a, 'b> EngraveCpi<'a, 'b> {
+itpl<'a, 'b> EngraveCpi<'a, 'b> {
     pub fn new(
-        program: &'b solana_program::account_info::AccountInfo<'a>,
+        program: &'b trezoa_program::account_info::AccountInfo<'a>,
         accounts: EngraveCpiAccounts<'a, 'b>,
         args: EngraveInstructionArgs,
     ) -> Self {
@@ -232,25 +232,25 @@ impl<'a, 'b> EngraveCpi<'a, 'b> {
         }
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], &[])
     }
     #[inline(always)]
     pub fn invoke_with_remaining_accounts(
         &self,
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], remaining_accounts)
     }
     #[inline(always)]
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(signers_seeds, &[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -259,34 +259,34 @@ impl<'a, 'b> EngraveCpi<'a, 'b> {
         &self,
         signers_seeds: &[&[&[u8]]],
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let mut accounts = Vec::with_capacity(5 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.authority.key,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.mint.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.metadata.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.edition.key,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.system_program.key,
             false,
         ));
         remaining_accounts.iter().for_each(|remaining_account| {
-            accounts.push(solana_program::instruction::AccountMeta {
+            accounts.push(trezoa_program::instruction::AccountMeta {
                 pubkey: *remaining_account.0.key,
                 is_signer: remaining_account.1,
                 is_writable: remaining_account.2,
@@ -296,8 +296,8 @@ impl<'a, 'b> EngraveCpi<'a, 'b> {
         let mut args = self.__args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        let instruction = solana_program::instruction::Instruction {
-            program_id: crate::MPL_ENGRAVER_ID,
+        let instruction = trezoa_program::instruction::Instruction {
+            program_id: crate::TPL_ENGRAVER_ID,
             accounts,
             data,
         };
@@ -313,9 +313,9 @@ impl<'a, 'b> EngraveCpi<'a, 'b> {
             .for_each(|remaining_account| account_infos.push(remaining_account.0.clone()));
 
         if signers_seeds.is_empty() {
-            solana_program::program::invoke(&instruction, &account_infos)
+            trezoa_program::program::invoke(&instruction, &account_infos)
         } else {
-            solana_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
+            trezoa_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
         }
     }
 }
@@ -325,8 +325,8 @@ pub struct EngraveCpiBuilder<'a, 'b> {
     instruction: Box<EngraveCpiBuilderInstruction<'a, 'b>>,
 }
 
-impl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
-    pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+itpl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
+    pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(EngraveCpiBuilderInstruction {
             __program: program,
             authority: None,
@@ -344,14 +344,14 @@ impl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn authority(
         &mut self,
-        authority: &'b solana_program::account_info::AccountInfo<'a>,
+        authority: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.authority = Some(authority);
         self
     }
     /// NFT mint account
     #[inline(always)]
-    pub fn mint(&mut self, mint: &'b solana_program::account_info::AccountInfo<'a>) -> &mut Self {
+    pub fn mint(&mut self, mint: &'b trezoa_program::account_info::AccountInfo<'a>) -> &mut Self {
         self.instruction.mint = Some(mint);
         self
     }
@@ -359,7 +359,7 @@ impl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn metadata(
         &mut self,
-        metadata: &'b solana_program::account_info::AccountInfo<'a>,
+        metadata: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.metadata = Some(metadata);
         self
@@ -368,7 +368,7 @@ impl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn edition(
         &mut self,
-        edition: &'b solana_program::account_info::AccountInfo<'a>,
+        edition: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.edition = Some(edition);
         self
@@ -377,7 +377,7 @@ impl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn system_program(
         &mut self,
-        system_program: &'b solana_program::account_info::AccountInfo<'a>,
+        system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.system_program = Some(system_program);
         self
@@ -396,7 +396,7 @@ impl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: &'b solana_program::account_info::AccountInfo<'a>,
+        account: &'b trezoa_program::account_info::AccountInfo<'a>,
         is_writable: bool,
         is_signer: bool,
     ) -> &mut Self {
@@ -413,7 +413,7 @@ impl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
     pub fn add_remaining_accounts(
         &mut self,
         accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
@@ -424,7 +424,7 @@ impl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
         self
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed(&[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -432,7 +432,7 @@ impl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let args = EngraveInstructionArgs {
             target: self.instruction.target.clone().expect("target is not set"),
             data: self.instruction.data.clone().expect("data is not set"),
@@ -462,17 +462,17 @@ impl<'a, 'b> EngraveCpiBuilder<'a, 'b> {
 }
 
 struct EngraveCpiBuilderInstruction<'a, 'b> {
-    __program: &'b solana_program::account_info::AccountInfo<'a>,
-    authority: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    mint: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    metadata: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    edition: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    system_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    __program: &'b trezoa_program::account_info::AccountInfo<'a>,
+    authority: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    mint: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    metadata: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    edition: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    system_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
     target: Option<EngraveTarget>,
     data: Option<Vec<u8>>,
     /// Additional instruction accounts `(AccountInfo, is_writable, is_signer)`.
     __remaining_accounts: Vec<(
-        &'b solana_program::account_info::AccountInfo<'a>,
+        &'b trezoa_program::account_info::AccountInfo<'a>,
         bool,
         bool,
     )>,

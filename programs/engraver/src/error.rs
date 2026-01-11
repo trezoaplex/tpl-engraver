@@ -1,5 +1,5 @@
 use num_derive::FromPrimitive;
-use solana_program::{
+use trezoa_program::{
     decode_error::DecodeError,
     msg,
     program_error::{PrintProgramError, ProgramError},
@@ -30,19 +30,19 @@ pub enum MplEngraverError {
     DerivedKeyInvalid = 5,
 }
 
-impl PrintProgramError for MplEngraverError {
+itpl PrintProgramError for MplEngraverError {
     fn print<E>(&self) {
         msg!(&self.to_string());
     }
 }
 
-impl From<MplEngraverError> for ProgramError {
+itpl From<MplEngraverError> for ProgramError {
     fn from(e: MplEngraverError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
 
-impl<T> DecodeError<T> for MplEngraverError {
+itpl<T> DecodeError<T> for MplEngraverError {
     fn type_of() -> &'static str {
         "Mpl Engraver Error"
     }

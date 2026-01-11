@@ -11,19 +11,19 @@ import {
   Context,
   Program,
   PublicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   getMplEngraverErrorFromCode,
   getMplEngraverErrorFromName,
 } from '../errors';
 
-export const MPL_ENGRAVER_PROGRAM_ID =
+export const TPL_ENGRAVER_PROGRAM_ID =
   'ENGRVY4DL6uKDnNS91hCkJMwzTfcofYpkZH8zsgJfzA3' as PublicKey<'ENGRVY4DL6uKDnNS91hCkJMwzTfcofYpkZH8zsgJfzA3'>;
 
 export function createMplEngraverProgram(): Program {
   return {
-    name: 'mplEngraver',
-    publicKey: MPL_ENGRAVER_PROGRAM_ID,
+    name: 'tplEngraver',
+    publicKey: TPL_ENGRAVER_PROGRAM_ID,
     getErrorFromCode(code: number, cause?: Error) {
       return getMplEngraverErrorFromCode(code, this, cause);
     },
@@ -40,7 +40,7 @@ export function getMplEngraverProgram<T extends Program = Program>(
   context: Pick<Context, 'programs'>,
   clusterFilter?: ClusterFilter
 ): T {
-  return context.programs.get<T>('mplEngraver', clusterFilter);
+  return context.programs.get<T>('tplEngraver', clusterFilter);
 }
 
 export function getMplEngraverProgramId(
@@ -48,8 +48,8 @@ export function getMplEngraverProgramId(
   clusterFilter?: ClusterFilter
 ): PublicKey {
   return context.programs.getPublicKey(
-    'mplEngraver',
-    MPL_ENGRAVER_PROGRAM_ID,
+    'tplEngraver',
+    TPL_ENGRAVER_PROGRAM_ID,
     clusterFilter
   );
 }

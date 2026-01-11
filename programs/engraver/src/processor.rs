@@ -1,8 +1,8 @@
 use borsh::{BorshDeserialize, BorshSerialize};
-use mpl_token_metadata::accounts::{MasterEdition, Metadata};
-use mpl_utils::{assert_derivation, assert_owned_by, assert_signer};
-use solana_program::program_memory::sol_memcpy;
-use solana_program::{account_info::AccountInfo, entrypoint::ProgramResult, msg, pubkey::Pubkey};
+use tpl_token_metadata::accounts::{MasterEdition, Metadata};
+use tpl_utils::{assert_derivation, assert_owned_by, assert_signer};
+use trezoa_program::program_memory::sol_memcpy;
+use trezoa_program::{account_info::AccountInfo, entrypoint::ProgramResult, msg, pubkey::Pubkey};
 
 use crate::error::MplEngraverError;
 use crate::instruction::accounts::EngraveAccounts;
@@ -43,22 +43,22 @@ fn process_engrave<'a>(accounts: &'a [AccountInfo<'a>], args: EngraveArgs) -> Pr
     assert_signer(&authority_info)?;
 
     assert_derivation(
-        &mpl_token_metadata::ID,
+        &tpl_token_metadata::ID,
         &metadata_info,
         &[
             "metadata".as_bytes(),
-            mpl_token_metadata::ID.as_ref(),
+            tpl_token_metadata::ID.as_ref(),
             mint_info.key.as_ref(),
         ],
         MplEngraverError::DerivedKeyInvalid,
     )?;
 
     assert_derivation(
-        &mpl_token_metadata::ID,
+        &tpl_token_metadata::ID,
         &edition_info,
         &[
             "metadata".as_bytes(),
-            mpl_token_metadata::ID.as_ref(),
+            tpl_token_metadata::ID.as_ref(),
             mint_info.key.as_ref(),
             "edition".as_bytes(),
         ],

@@ -1,5 +1,5 @@
 #![deny(missing_docs)]
-//! A program for engraving Solana accounts. This program writes through account data
+//! A program for engraving Trezoa accounts. This program writes through account data
 //! and takes ownership of the account.
 
 /// The entrypoint for the program.
@@ -17,6 +17,6 @@ pub mod processor;
 /// State structs for the program.
 pub mod state;
 
-pub use solana_program;
+pub use trezoa_program;
 
-solana_program::declare_id!("ENGRVY4DL6uKDnNS91hCkJMwzTfcofYpkZH8zsgJfzA3");
+trezoa_program::declare_id!("ENGRVY4DL6uKDnNS91hCkJMwzTfcofYpkZH8zsgJfzA3");

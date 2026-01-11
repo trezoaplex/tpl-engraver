@@ -11,12 +11,12 @@ program_common: &program_common
   - ".github/file-filters.yml"
   - ".github/.env"
 
-mpl_engraver: &mpl_engraver
+tpl_engraver: &tpl_engraver
   - *program_common
   - "programs/engraver/**"
 
 programs: &programs
-  - *mpl_engraver
+  - *tpl_engraver
 
 # Clients.
 
