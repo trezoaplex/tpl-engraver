@@ -1855,7 +1855,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-memo"
+name = "tpl-memo"
 version = "3.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bd0dc6f70db6bacea7ff25870b016a65ba1d1b6013536f08e4fd79a8f9005325"
@@ -1906,7 +1906,7 @@ dependencies = [
  "num_enum 0.5.11",
  "trezoa-program",
  "trezoa-zk-token-sdk",
- "spl-memo",
+ "tpl-memo",
  "tpl-token 3.5.0",
  "thiserror",
 ]
