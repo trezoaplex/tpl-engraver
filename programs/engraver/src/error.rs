@@ -44,6 +44,6 @@ itpl From<MplEngraverError> for ProgramError {
 
 itpl<T> DecodeError<T> for MplEngraverError {
     fn type_of() -> &'static str {
-        "Mpl Engraver Error"
+        "Tpl Engraver Error"
     }
 }

@@ -1,6 +1,6 @@
 # Contributing to the JavaScript client
 
-This is a quick guide to help you contribute to the JavaScript client of Mpl Engraver.
+This is a quick guide to help you contribute to the JavaScript client of Tpl Engraver.
 
 ## Getting started
 

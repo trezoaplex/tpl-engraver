@@ -13,7 +13,7 @@ The Trezoaplex Engraver program is queued up for a full audit and immutability a
 
 This trezoa contains the following programs:
 
-- [Mpl Engraver](./programs/tpl-engraver/README.md) `ENGRVY4DL6uKDnNS91hCkJMwzTfcofYpkZH8zsgJfzA3`
+- [Tpl Engraver](./programs/tpl-engraver/README.md) `ENGRVY4DL6uKDnNS91hCkJMwzTfcofYpkZH8zsgJfzA3`
 
 You will need a Rust version compatible with BPF to compile the program, currently we recommend using Rust 1.68.0.
 

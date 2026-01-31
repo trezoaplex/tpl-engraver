@@ -1,6 +1,6 @@
-# Contributing to Mpl Engraver
+# Contributing to Tpl Engraver
 
-This is a quick guide to help you contribute to Mpl Engraver.
+This is a quick guide to help you contribute to Tpl Engraver.
 
 ## Getting started
 

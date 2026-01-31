@@ -1,4 +1,4 @@
-# JavaScript client for Mpl Engraver
+# JavaScript client for Tpl Engraver
 
 A Umi-compatible JavaScript library for the trezoa.
 

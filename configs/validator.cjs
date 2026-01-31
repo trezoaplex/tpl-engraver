@@ -11,7 +11,7 @@ module.exports = {
     commitment: "processed",
     programs: [
       {
-        label: "Mpl Engraver",
+        label: "Tpl Engraver",
         programId: "ENGRVY4DL6uKDnNS91hCkJMwzTfcofYpkZH8zsgJfzA3",
         deployPath: getProgram("mpl_engraver_program.so"),
       },
